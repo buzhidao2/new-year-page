@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>元旦快乐 · 2027</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --night:#0b1026; --night2:#141b3d; --ink:#f5eedd; --muted:#b9bde0;
+    --gold:#f2c14e; --gold2:#ffdf8e; --red:#e63946; --red2:#ff6b5e;
+    --card:rgba(255,255,255,.06); --line:rgba(242,193,78,.28);
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1100px 520px at 85% -80px, rgba(230,57,70,.28), transparent 60%),
+      radial-gradient(900px 560px at -10% 22%, rgba(70,90,220,.30), transparent 60%),
+      linear-gradient(180deg,#070b1e 0%,var(--night) 34%,#101736 68%,#1a1440 100%);
+    min-height:100vh; overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  #sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.9}
+  .wrap{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:0 18px 72px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;text-align:center;padding:64px 6px 34px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lanterns{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 4px;pointer-events:none}
+  .lantern{width:44px;text-align:center;transform-origin:top center;animation:sway 4.6s ease-in-out infinite}
+  .lantern:nth-child(2){animation-delay:-1.4s}.lantern:nth-child(3){animation-delay:-2.6s}.lantern:nth-child(4){animation-delay:-.8s}
+  .lantern i{display:block;width:1px;height:34px;background:rgba(242,193,78,.7);margin:0 auto}
+  .lantern b{display:flex;align-items:center;justify-content:center;width:44px;height:38px;border-radius:50%/46%;
+    background:radial-gradient(circle at 50% 38%,#ff8a6b,#e63946 62%,#b91f30);
+    box-shadow:0 0 26px rgba(255,90,70,.55),inset 0 0 0 2px rgba(255,223,142,.35);
+    color:#ffe9b0;font-family:"Noto Serif SC",serif;font-size:17px}
+  .lantern s{display:block;width:3px;height:16px;background:var(--gold);margin:2px auto 0;border-radius:2px;text-decoration:none}
+  @keyframes sway{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+
+  .year-badge{display:inline-block;margin-top:26px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;
+    color:var(--gold2);font-size:13px;letter-spacing:.35em;text-indent:.35em;background:rgba(11,16,38,.45)}
+  h1{font-family:"Noto Serif SC","Songti SC",serif;font-weight:900;margin:18px 0 6px;
+    font-size:clamp(52px,13vw,104px);line-height:1.08;letter-spacing:.06em;
+    background:linear-gradient(180deg,#fff6da,#f2c14e 58%,#d98a1f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 26px rgba(242,193,78,.25))}
+  .hero p.lead{margin:8px auto 0;max-width:560px;color:var(--muted);font-size:16px;line-height:1.8}
+  .tap-hint{margin-top:20px;color:#8f96c4;font-size:13px;letter-spacing:.14em}
+  .tap-hint .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);
+    margin-right:8px;animation:pulse 1.6s ease-in-out infinite;vertical-align:2px}
+  @keyframes pulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+
+  .nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 8px}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;
+    border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;
+    background:rgba(255,255,255,.05);transition:background .2s,transform .2s}
+  .nav a:hover{background:rgba(242,193,78,.16);transform:translateY(-1px)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:56px;scroll-margin-top:18px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+  .sec-head .no{font-family:"Noto Serif SC",serif;color:var(--red2);font-size:15px;letter-spacing:.2em}
+  .sec-head h2{font-family:"Noto Serif SC","Songti SC",serif;font-size:clamp(26px,6vw,36px);margin:0;letter-spacing:.05em}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px}
+  .panel{background:var(--card);border:1px solid rgba(255,255,255,.09);border-radius:22px;
+    padding:26px 22px;backdrop-filter:blur(6px);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+
+  button{font-family:inherit;cursor:pointer}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+    padding:12px 28px;border:none;border-radius:999px;font-size:16px;font-weight:700;color:#3a2403;
+    background:linear-gradient(180deg,var(--gold2),var(--gold));box-shadow:0 10px 26px rgba(242,193,78,.35);
+    transition:transform .15s,box-shadow .15s}
+  .btn[hidden]{display:none}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(242,193,78,.45)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.red{background:linear-gradient(180deg,#ff7a66,var(--red));color:#fff6ec;box-shadow:0 10px 26px rgba(230,57,70,.4)}
+  .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none;font-weight:500}
+
+  /* wish */
+  .wish-row{display:flex;gap:12px;flex-wrap:wrap}
+  .wish-row input{flex:1 1 240px;min-height:52px;padding:12px 18px;border-radius:14px;font-size:16px;
+    border:1px solid rgba(255,255,255,.16);background:rgba(7,11,30,.55);color:var(--ink);outline:none;font-family:inherit}
+  .wish-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,193,78,.22)}
+  .wish-row input::placeholder{color:#7d84b5}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+  .chip{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.04);color:var(--muted);font-size:14px;transition:all .15s}
+  .chip:hover{color:var(--gold2);border-color:var(--line)}
+  .wish-sky{margin-top:24px;min-height:118px;border-radius:16px;position:relative;overflow:hidden;
+    background:radial-gradient(600px 220px at 50% 120%,rgba(242,193,78,.18),transparent 65%),linear-gradient(180deg,#0a0f2c,#131a44);
+    border:1px dashed rgba(242,193,78,.3);display:flex;align-items:center;justify-content:center;text-align:center;padding:22px}
+  .wish-sky .empty{color:#7d84b5;font-size:14px;line-height:1.8}
+  .wish-text{font-family:"Noto Serif SC",serif;font-size:clamp(21px,5.4vw,30px);line-height:1.6;letter-spacing:.04em;color:#fff3d6;
+    text-shadow:0 0 22px rgba(242,193,78,.65);animation:rise 1.1s cubic-bezier(.2,.8,.25,1) both}
+  .wish-text small{display:block;margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--gold2);letter-spacing:.3em}
+  @keyframes rise{from{opacity:0;transform:translateY(34px) scale(.96)}to{opacity:1;transform:none}}
+  .wish-count{margin-top:12px;color:#7d84b5;font-size:13px;text-align:right}
+
+  /* fortune */
+  .fortune-grid{display:grid;grid-template-columns:250px 1fr;gap:28px;align-items:center}
+  .tube-zone{text-align:center}
+  .tube{position:relative;width:150px;height:190px;margin:0 auto;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:none;padding:0}
+  .sticks{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);display:flex;gap:5px;align-items:flex-end}
+  .sticks i{display:block;width:9px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#ffe1a1,#d99a3d)}
+  .sticks i:nth-child(1){height:74px;transform:rotate(-9deg)}
+  .sticks i:nth-child(2){height:92px;transform:rotate(-4deg)}
+  .sticks i:nth-child(3){height:100px;background:linear-gradient(180deg,#ff9d8a,#e63946)}
+  .sticks i:nth-child(4){height:88px;transform:rotate(4deg)}
+  .sticks i:nth-child(5){height:70px;transform:rotate(10deg)}
+  .tube-body{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:118px;height:118px;
+    background:linear-gradient(180deg,#c22737,#8e1626);border-radius:10px 10px 26px 26px;
+    box-shadow:inset 0 0 0 2px rgba(255,223,142,.4),0 18px 34px rgba(0,0,0,.45);
+    display:flex;align-items:center;justify-content:center}
+  .tube-body span{font-family:"Noto Serif SC",serif;font-size:44px;color:#ffe9b0;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .tube.shaking{animation:shake .55s ease-in-out}
+  @keyframes shake{0%,100%{transform:rotate(0)}15%{transform:rotate(-7deg) translateY(-4px)}35%{transform:rotate(6deg)}55%{transform:rotate(-5deg) translateY(-3px)}75%{transform:rotate(4deg)}}
+  .tube-zone p{color:var(--muted);font-size:14px;margin:16px 0 0}
+
+  .sign-card{min-height:280px;border-radius:18px;padding:28px 26px;position:relative;overflow:hidden;
+    background:linear-gradient(165deg,#fdf6e0,#f6e7c3 70%,#efdbab);color:#4a3208;
+    box-shadow:0 22px 48px rgba(0,0,0,.4)}
+  .sign-card::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(160,110,30,.45);border-radius:12px;pointer-events:none}
+  .sign-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:224px;text-align:center;color:#8a6a2f}
+  .sign-empty .big{font-family:"Noto Serif SC",serif;font-size:30px;letter-spacing:.3em;text-indent:.3em;margin-bottom:10px}
+  .sign-empty p{margin:0;font-size:14px;line-height:1.8}
+  .sign-grade{display:inline-block;padding:5px 18px;border-radius:6px;background:#c22737;color:#fff3d6;
+    font-family:"Noto Serif SC",serif;font-size:17px;letter-spacing:.4em;text-indent:.4em}
+  .sign-poem{font-family:"Noto Serif SC",serif;font-size:clamp(21px,5vw,27px);line-height:1.85;margin:20px 0 6px;letter-spacing:.06em}
+  .sign-key{font-size:15px;color:#7a5514;margin:0 0 14px}
+  .sign-key b{color:#b91f30}
+  .sign-desc{font-size:15px;line-height:1.9;margin:0;color:#5d4310}
+  .sign-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .sign-meta span{padding:7px 14px;border-radius:999px;background:rgba(160,110,30,.14);font-size:13.5px;color:#6b4c10}
+  .sign-in{animation:signIn .7s cubic-bezier(.2,.9,.3,1.15) both}
+  @keyframes signIn{from{opacity:0;transform:translateY(46px) rotate(-1.6deg)}to{opacity:1;transform:none}}
+  .fortune-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+
+  /* countdown */
+  .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:center}
+  .cd-cell{background:rgba(7,11,30,.55);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 6px 16px}
+  .cd-num{font-family:"Noto Serif SC",serif;font-size:clamp(38px,10vw,68px);font-weight:900;line-height:1;
+    color:#fff3d6;text-shadow:0 0 26px rgba(242,193,78,.45);font-variant-numeric:tabular-nums}
+  .cd-unit{margin-top:10px;color:var(--muted);font-size:14px;letter-spacing:.5em;text-indent:.5em}
+  .cd-target{text-align:center;color:var(--muted);margin:20px 0 0;font-size:15px}
+  .cd-target b{color:var(--gold2)}
+  .year-bar{margin-top:26px}
+  .year-bar .labels{display:flex;justify-content:space-between;color:#7d84b5;font-size:12.5px;margin-bottom:8px}
+  .track{height:10px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+  .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--red),var(--gold));transition:width 1s ease}
+  .cd-actions{text-align:center;margin-top:26px}
+  .celebrate{display:none;text-align:center;padding:10px 0 4px}
+  .celebrate .huge{font-family:"Noto Serif SC",serif;font-size:clamp(40px,11vw,72px);font-weight:900;letter-spacing:.08em;
+    background:linear-gradient(180deg,#fff6da,#f2c14e);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .celebrate p{color:var(--muted);line-height:1.9}
+
+  footer{margin-top:64px;text-align:center;color:#6d74a6;font-size:13.5px;line-height:2}
+  footer .fu{font-family:"Noto Serif SC",serif;color:var(--gold);font-size:17px;letter-spacing:.5em;text-indent:.5em}
+
+  @media (max-width:680px){
+    .hero{padding-top:78px}
+    .lantern{width:36px}.lantern b{width:36px;height:32px;font-size:14px}
+    .fortune-grid{grid-template-columns:1fr;gap:22px}
+    .panel{padding:22px 16px}
+    .cd-grid{gap:8px}
+    .wish-row .btn{flex:1 1 100%}
+    .fortune-actions .btn{flex:1 1 auto}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lantern,.tap-hint .dot{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas class="stars" id="stars" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header class="hero" id="hero" title="点一点，放烟花">
+    <div class="lanterns" aria-hidden="true">
+      <div class="lantern"><i></i><b>元</b><s></s></div>
+      <div class="lantern"><i></i><b>旦</b><s></s></div>
+      <div class="lantern"><i></i><b>快</b><s></s></div>
+      <div class="lantern"><i></i><b>乐</b><s></s></div>
+    </div>
+    <span class="year-badge">2027 · 新年新气象</span>
+    <h1>元旦快乐</h1>
+    <p class="lead">旧岁已展千重锦，新年再进百尺竿。<br>放一朵烟花，抽一支好签，和 2026 好好告个别。</p>
+    <div class="tap-hint"><span class="dot"></span>点一点夜空，就有烟花</div>
+    <nav class="nav" aria-label="板块导航">
+      <a href="#wish">点烟花许愿</a>
+      <a href="#fortune">抽新年签</a>
+      <a href="#countdown">跨年倒计时</a>
+    </nav>
+  </header>
+
+  <!-- 1. 烟花许愿 -->
+  <section id="wish">
+    <div class="sec-head"><span class="no">壹</span><h2>点烟花 · 许个愿</h2><p>把心愿写下来，让它随着烟花升上夜空</p></div>
+    <div class="panel">
+      <form class="wish-row" id="wishForm">
+        <input id="wishInput" type="text" maxlength="40" placeholder="写下你的新年心愿，比如：家人平安，工作顺利" aria-label="新年心愿" autocomplete="off">
+        <button class="btn red" type="submit">放烟花许愿 ✦</button>
+      </form>
+      <div class="chips" id="wishChips" aria-label="心愿灵感"></div>
+      <div class="wish-sky" id="wishSky">
+        <div class="empty">你的心愿会出现在这里，<br>和烟花一起闪闪发光</div>
+      </div>
+      <div class="wish-count" id="wishCount"></div>
+    </div>
+  </section>
+
+  <!-- 2. 抽新年签 -->
+  <section id="fortune">
+    <div class="sec-head"><span class="no">贰</span><h2>抽新年签</h2><p>摇一摇签筒，看看 2027 给你准备了什么</p></div>
+    <div class="panel">
+      <div class="fortune-grid">
+        <div class="tube-zone">
+          <button class="tube" id="tube" aria-label="摇签筒抽签">
+            <span class="sticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="tube-body"><span>签</span></span>
+          </button>
+          <p>点一点签筒，诚心抽一支</p>
+        </div>
+        <div>
+          <div class="sign-card" id="signCard">
+            <div class="sign-empty">
+              <div class="big">新年好签</div>
+              <p>心诚则灵，好运正在路上<br>点一点签筒，抽你的 2027 第一签</p>
+            </div>
+          </div>
+          <div class="fortune-actions">
+            <button class="btn" id="drawBtn" type="button">抽一支签</button>
+            <button class="btn ghost" id="copyBtn" type="button" hidden>复制签文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 跨年倒计时 -->
+  <section id="countdown">
+    <div class="sec-head"><span class="no">叁</span><h2>跨年倒计时</h2><p>每一秒，都在靠近崭新的 2027</p></div>
+    <div class="panel">
+      <div id="cdMain">
+        <div class="cd-grid" role="timer" aria-label="距离元旦的倒计时">
+          <div class="cd-cell"><div class="cd-num" id="cdD">--</div><div class="cd-unit">天</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdH">--</div><div class="cd-unit">时</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdM">--</div><div class="cd-unit">分</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdS">--</div><div class="cd-unit">秒</div></div>
+        </div>
+        <p class="cd-target" id="cdTarget"></p>
+        <div class="year-bar">
+          <div class="labels"><span id="yearStartLabel">2026 年已走过</span><span id="yearPct"></span></div>
+          <div class="track"><div class="fill" id="yearFill" style="width:0%"></div></div>
+        </div>
+        <div class="cd-actions">
+          <button class="btn" id="celebrateBtn" type="button">提前庆祝一下</button>
+        </div>
+      </div>
+      <div class="celebrate" id="celebrateBox">
+        <div class="huge">元旦快乐！</div>
+        <p>新的一年已经来到，愿你所求皆如愿，所行皆坦途。<br>点一点页面，烟花为你而放</p>
+        <button class="btn red" id="moreFireBtn" type="button">再放一波烟花</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="fu">万事胜意 · 岁岁平安</div>
+    愿 2027 年，烟火向星辰，所愿皆成真
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- starfield ---------- */
+  var starC = document.getElementById("stars"), sctx = starC.getContext("2d");
+  function drawStars(){
+    starC.width = innerWidth; starC.height = innerHeight;
+    sctx.clearRect(0,0,starC.width,starC.height);
+    var n = Math.min(220, Math.floor(innerWidth*innerHeight/9000));
+    for(var i=0;i<n;i++){
+      var x=Math.random()*starC.width, y=Math.random()*starC.height,
+          r=Math.random()*1.4+.3, a=Math.random()*.75+.2;
+      sctx.beginPath(); sctx.arc(x,y,r,0,Math.PI*2);
+      sctx.fillStyle="rgba(255,244,214,"+a+")"; sctx.fill();
+    }
+  }
+  drawStars();
+
+  /* ---------- fireworks engine ---------- */
+  var cvs = document.getElementById("sky"), ctx = cvs.getContext("2d");
+  var W,H,DPR=Math.min(devicePixelRatio||1,2);
+  function resize(){
+    W=innerWidth; H=innerHeight;
+    cvs.width=W*DPR; cvs.height=H*DPR;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    drawStars();
+  }
+  resize(); addEventListener("resize",resize);
+
+  var rockets=[], parts=[];
+  var PALETTES=[
+    ["#f2c14e","#ffdf8e","#fff3d6"],
+    ["#ff6b5e","#e63946","#ffb3a0"],
+    ["#7dd3fc","#38bdf8","#e0f2fe"],
+    ["#f9a8d4","#ec4899","#fce7f3"],
+    ["#a7f3d0","#34d399","#ecfdf5"],
+    ["#c4b5fd","#8b5cf6","#ede9fe"]
+  ];
+  function launch(x){
+    if(reduced) x = x||W/2;
+    rockets.push({
+      x:(x==null? W*(0.15+Math.random()*0.7):x),
+      y:H+6, vy:-(H*0.011+Math.random()*3.2), vx:(Math.random()-.5)*1.6,
+      targetY:H*(0.14+Math.random()*0.34),
+      pal:PALETTES[Math.floor(Math.random()*PALETTES.length)]
+    });
+  }
+  function burst(x,y,pal,big){
+    var n = big?150:90;
+    for(var i=0;i<n;i++){
+      var ang=Math.random()*Math.PI*2, sp=(Math.random()*.85+.15)*(big?7.2:5.4);
+      parts.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,
+        life:1,decay:.008+Math.random()*.011,
+        color:pal[Math.floor(Math.random()*pal.length)],
+        size:Math.random()*2.2+1.1});
+    }
+    /* golden ring */
+    for(var j=0;j<36;j++){
+      var a2=j/36*Math.PI*2;
+      parts.push({x:x,y:y,vx:Math.cos(a2)*(big?5.6:4.2),vy:Math.sin(a2)*(big?5.6:4.2),
+        life:1,decay:.012,color:"#ffdf8e",size:1.6});
+    }
+  }
+  function barrage(count){
+    for(var i=0;i<count;i++){
+      (function(k){ setTimeout(function(){ launch(); }, k*260); })(i);
+    }
+  }
+  var rafId=null;
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    var i,r,p;
+    for(i=rockets.length-1;i>=0;i--){
+      r=rockets[i]; r.x+=r.vx; r.y+=r.vy; r.vy+=0.045;
+      ctx.beginPath(); ctx.arc(r.x,r.y,2.4,0,Math.PI*2);
+      ctx.fillStyle="#ffe9b0"; ctx.shadowColor="#f2c14e"; ctx.shadowBlur=12; ctx.fill(); ctx.shadowBlur=0;
+      if(Math.random()<.8) parts.push({x:r.x,y:r.y+4,vx:(Math.random()-.5)*.6,vy:1.2,life:.5,decay:.03,color:"#f2c14e",size:1.2});
+      if(r.y<=r.targetY||r.vy>=-1.2){ burst(r.x,r.y,r.pal,false); rockets.splice(i,1); }
+    }
+    for(i=parts.length-1;i>=0;i--){
+      p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vx*=.985; p.vy=p.vy*.985+0.045; p.life-=p.decay;
+      if(p.life<=0){ parts.splice(i,1); continue; }
+      ctx.globalAlpha=Math.max(p.life,0);
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+      ctx.fillStyle=p.color; ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(rockets.length||parts.length){ rafId=requestAnimationFrame(tick); }
+    else { rafId=null; ctx.clearRect(0,0,W,H); }
+  }
+  function ensureLoop(){ if(!rafId) rafId=requestAnimationFrame(tick); }
+  function fire(x){ launch(x); ensureLoop(); }
+  function fireBarrage(n){ barrage(n); ensureLoop(); }
+
+  /* tap hero sky -> firework at tap x */
+  document.getElementById("hero").addEventListener("click",function(e){
+    if(e.target.closest("a")) return;
+    fire(e.clientX);
+    if(Math.random()<.35) setTimeout(function(){fire(e.clientX+(Math.random()-.5)*160);},180);
+  });
+
+  /* welcome volley */
+  if(!reduced) setTimeout(function(){ fireBarrage(4); }, 450);
+
+  /* ---------- 1. wish ---------- */
+  var PRESETS=["家人平安健康","工作顺顺利利","钱包越来越鼓","想去的地方都去成","遇见对的人","身体棒棒少熬夜","所愿皆成真"];
+  var chipsBox=document.getElementById("wishChips");
+  PRESETS.forEach(function(t){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.textContent=t;
+    b.addEventListener("click",function(){
+      document.getElementById("wishInput").value=t;
+      submitWish(t);
+    });
+    chipsBox.appendChild(b);
+  });
+  var wishN=0;
+  function submitWish(text){
+    text=(text||"").trim();
+    if(!text) text="所愿皆成真";
+    wishN++;
+    var sky=document.getElementById("wishSky");
+    sky.innerHTML="";
+    var d=document.createElement("div");
+    d.className="wish-text";
+    d.textContent="“"+text+"”";
+    var s=document.createElement("small");
+    s.textContent="✦ 2027 · 心愿已升空 ✦";
+    d.appendChild(s); sky.appendChild(d);
+    document.getElementById("wishCount").textContent="这是你今年放飞的第 "+wishN+" 个心愿，都会实现的。";
+    fireBarrage(3);
+    setTimeout(function(){
+      var r=sky.getBoundingClientRect();
+      burst(r.left+r.width/2, Math.max(r.top+40,80),
+            PALETTES[Math.floor(Math.random()*PALETTES.length)], true);
+      ensureLoop();
+    },650);
+  }
+  document.getElementById("wishForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    submitWish(document.getElementById("wishInput").value);
+  });
+
+  /* ---------- 2. fortune sticks ---------- */
+  var SIGNS=[
+    {g:"上上签",poem:"春风得意马蹄疾，一日看尽长安花",key:"乘风而上",desc:"今年是你的主场。想做的事大胆去做，贵人就在身边，顺风顺水，好消息一个接一个。",color:"中国红",num:"8",do:"宜：主动出击",dont:"忌：犹豫不决"},
+    {g:"上上签",poem:"海内存知己，天涯若比邻",key:"贵人相助",desc:"人缘是今年最大的财富。真诚待人，关键时刻总有人愿意拉你一把，合作运尤其旺。",color:"暖金色",num:"6",do:"宜：多和朋友聚聚",dont:"忌：独自硬撑"},
+    {g:"上签",poem:"长风破浪会有时，直挂云帆济沧海",key:"厚积薄发",desc:"前半年的积累会在后半年集中爆发。别急着看结果，你走的每一步都算数。",color:"深海蓝",num:"9",do:"宜：定一个大目标",dont:"忌：半途而废"},
+    {g:"上签",poem:"山重水复疑无路，柳暗花明又一村",key:"峰回路转",desc:"遇到卡点别慌，转机往往藏在你没注意的地方。换个角度，路一下子就通了。",color:"柳芽绿",num:"3",do:"宜：尝试新方法",dont:"忌：钻牛角尖"},
+    {g:"上签",poem:"但愿人长久，千里共婵娟",key:"岁岁平安",desc:"平安健康就是最大的福气。今年适合陪伴家人、照顾身体，日子过得稳稳当当、热热闹闹。",color:"月白色",num:"2",do:"宜：早睡早起",dont:"忌：透支身体"},
+    {g:"上上签",poem:"金风玉露一相逢，便胜却人间无数",key:"心动时刻",desc:"感情运悄悄升温。可能是新遇见，也可能是身边人忽然不一样了，真诚一点，好事将近。",color:"樱花粉",num:"7",do:"宜：勇敢表达",dont:"忌：把话藏心里"},
+    {g:"上签",poem:"天生我材必有用，千金散尽还复来",key:"财源广进",desc:"财运在线，正财偏财都有机会。把钱花在刀刃上，也别忘了投资自己，回报最大。",color:"招财金",num:"8",do:"宜：学一门新技能",dont:"忌：冲动消费"},
+    {g:"中上签",poem:"不畏浮云遮望眼，自缘身在最高层",key:"眼界开阔",desc:"今年适合走出去看看：旅行、学习、见不同的人。眼界打开了，烦恼自然就小了。",color:"天空蓝",num:"5",do:"宜：来一场旅行",dont:"忌：宅着不动"},
+    {g:"上签",poem:"竹外桃花三两枝，春江水暖鸭先知",key:"先机在握",desc:"你的直觉今年特别准。嗅到机会就早一步行动，快人一步，好运就归你了。",color:"桃红色",num:"1",do:"宜：相信直觉",dont:"忌：等所有人同意"},
+    {g:"上上签",poem:"会当凌绝顶，一览众山小",key:"登高望远",desc:"事业有登台阶的机会，可能是升职、加薪，也可能是被看见。把本事亮出来，别低调。",color:"紫气东来",num:"9",do:"宜：主动汇报成果",dont:"忌：默默无闻"},
+    {g:"中上签",poem:"采菊东篱下，悠然见南山",key:"松弛有度",desc:"今年的关键词是松弛。不必事事紧绷，留点时间给爱好和自己，反而更容易出成绩。",color:"菊黄色",num:"4",do:"宜：培养一个爱好",dont:"忌：和自己较劲"},
+    {g:"上签",poem:"莫愁前路无知己，天下谁人不识君",key:"声名渐起",desc:"你的努力会被更多人看见。今年适合展示自己，作品、想法、能力，都值得被认识。",color:"鎏金色",num:"6",do:"宜：分享你的成果",dont:"忌：藏着掖着"}
+  ];
+  var tube=document.getElementById("tube"),
+      signCard=document.getElementById("signCard"),
+      drawBtn=document.getElementById("drawBtn"),
+      copyBtn=document.getElementById("copyBtn"),
+      lastSign=null, drawing=false;
+  function drawSign(){
+    if(drawing) return; drawing=true;
+    tube.classList.remove("shaking"); void tube.offsetWidth; tube.classList.add("shaking");
+    drawBtn.textContent="摇签中…";
+    setTimeout(function(){
+      var s=SIGNS[Math.floor(Math.random()*SIGNS.length)];
+      if(lastSign&&SIGNS.length>1){ while(s===lastSign) s=SIGNS[Math.floor(Math.random()*SIGNS.length)]; }
+      lastSign=s;
+      signCard.innerHTML=
+        '<div class="sign-in">'+
+        '<span class="sign-grade">'+s.g+'</span>'+
+        '<p class="sign-poem">'+s.poem+'</p>'+
+        '<p class="sign-key">今年关键词：<b>'+s.key+'</b></p>'+
+        '<p class="sign-desc">'+s.desc+'</p>'+
+        '<div class="sign-meta"><span>幸运色 · '+s.color+'</span><span>幸运数 · '+s.num+'</span>'+
+        '<span>'+s.do+'</span><span>'+s.dont+'</span></div></div>';
+      copyBtn.hidden=false;
+      drawBtn.textContent="再抽一支";
+      drawing=false;
+      fire();
+    }, reduced?60:600);
+  }
+  tube.addEventListener("click",drawSign);
+  drawBtn.addEventListener("click",drawSign);
+  copyBtn.addEventListener("click",function(){
+    if(!lastSign) return;
+    var txt="【2027 新年签 · "+lastSign.g+"】\n"+lastSign.poem+
+      "\n关键词："+lastSign.key+"\n"+lastSign.desc+
+      "\n幸运色："+lastSign.color+"｜幸运数："+lastSign.num;
+    function done(){ copyBtn.textContent="已复制 ✓"; setTimeout(function(){copyBtn.textContent="复制签文";},1800); }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ copyBtn.textContent="复制失败，长按签文试试"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- 3. countdown ---------- */
+  var cdD=document.getElementById("cdD"),cdH=document.getElementById("cdH"),
+      cdM=document.getElementById("cdM"),cdS=document.getElementById("cdS");
+  function pad(n){ return (n<10?"0":"")+n; }
+  function targetInfo(now){
+    var y=now.getFullYear();
+    var jan1=new Date(y,0,1,0,0,0);
+    var jan4=new Date(y,0,4,0,0,0);
+    if(now>=jan1&&now<jan4) return {celebrate:true,year:y};
+    var t = now<jan1 ? jan1 : new Date(y+1,0,1,0,0,0);
+    return {celebrate:false,target:t,year:t.getFullYear()};
+  }
+  var celebrated=false;
+  function tickCd(){
+    var now=new Date(), info=targetInfo(now);
+    if(info.celebrate){
+      document.getElementById("cdMain").style.display="none";
+      document.getElementById("celebrateBox").style.display="block";
+      if(!celebrated){ celebrated=true; fireBarrage(8); }
+      return;
+    }
+    var diff=info.target-now;
+    if(diff<=0){ tickCd(); return; }
+    var d=Math.floor(diff/86400000),
+        h=Math.floor(diff%86400000/3600000),
+        m=Math.floor(diff%3600000/60000),
+        s=Math.floor(diff%60000/1000);
+    cdD.textContent=d; cdH.textContent=pad(h); cdM.textContent=pad(m); cdS.textContent=pad(s);
+    document.getElementById("cdTarget").innerHTML=
+      "距离 <b>"+info.year+" 年 1 月 1 日 00:00</b>，还有这么久";
+    var yStart=new Date(now.getFullYear(),0,1), yEnd=new Date(now.getFullYear()+1,0,1);
+    var pct=(now-yStart)/(yEnd-yStart)*100;
+    document.getElementById("yearStartLabel").textContent=now.getFullYear()+" 年已走过";
+    document.getElementById("yearPct").textContent=pct.toFixed(2)+"%";
+    document.getElementById("yearFill").style.width=pct+"%";
+  }
+  tickCd(); setInterval(tickCd,1000);
+  document.getElementById("celebrateBtn").addEventListener("click",function(){ fireBarrage(7); });
+  document.getElementById("moreFireBtn").addEventListener("click",function(){ fireBarrage(7); });
+})();
+</script>
+</body>
+</html>
